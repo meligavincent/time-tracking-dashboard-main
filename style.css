@@ -1,0 +1,362 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap");
+
+:root {
+  --purple-600: hsl(246, 80%, 60%);
+
+  --work: hsl(15, 100%, 70%);
+  --play: hsl(195, 74%, 62%);
+  --study: hsl(348, 100%, 68%);
+  --exercise: hsl(145, 58%, 55%);
+  --social: hsl(264, 64%, 52%);
+  --self-care: hsl(43, 84%, 65%);
+
+  --navy-950: hsl(226, 43%, 10%);
+  --navy-900: hsl(235, 46%, 20%);
+  --navy-850: hsl(236, 41%, 34%);
+  --purple-500: hsl(235, 45%, 61%);
+  --navy-200: hsl(236, 100%, 87%);
+  --white: hsl(0, 0%, 100%);
+
+  --radius: 0.9375rem;
+  --container: 69.375rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Rubik", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 5rem 1.5rem;
+
+  display: grid;
+  place-content: center;
+
+  background: var(--navy-950);
+  color: var(--white);
+}
+
+button {
+  font: inherit;
+}
+
+.dashboard {
+  width: min(100%, var(--container));
+
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* =========================
+   Profile card
+========================= */
+
+.profile-card {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--navy-900);
+}
+
+.profile-card__header {
+  padding: 2rem;
+
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+
+  border-radius: var(--radius);
+  background: var(--purple-600);
+}
+
+.profile-card__avatar {
+  width: 4rem;
+  aspect-ratio: 1;
+  border: 0.1875rem solid var(--white);
+  border-radius: 50%;
+}
+
+.profile-card__eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--navy-200);
+  font-size: 0.9375rem;
+}
+
+.profile-card__name {
+  margin: 0;
+  color: var(--white);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.profile-card__nav {
+  padding: 1.5rem 2rem;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.profile-card__button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+
+  color: var(--purple-500);
+  font-size: 1.125rem;
+  cursor: pointer;
+
+  transition: color 180ms ease;
+}
+
+.profile-card__button:hover,
+.profile-card__button:focus-visible,
+.profile-card__button.is-active {
+  color: var(--white);
+}
+
+.profile-card__button:focus-visible {
+  outline: 0.125rem solid var(--white);
+  outline-offset: 0.25rem;
+}
+
+/* =========================
+   Activity cards
+========================= */
+
+.activity-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.activity-card {
+  min-height: 10rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+
+  background-color: var(--card-color);
+  background-image: var(--card-icon);
+  background-repeat: no-repeat;
+  background-position: top -0.625rem right 1rem;
+}
+
+.activity-card--work {
+  --card-color: var(--work);
+  --card-icon: url("./images/icon-work.svg");
+}
+
+.activity-card--play {
+  --card-color: var(--play);
+  --card-icon: url("./images/icon-play.svg");
+}
+
+.activity-card--study {
+  --card-color: var(--study);
+  --card-icon: url("./images/icon-study.svg");
+}
+
+.activity-card--exercise {
+  --card-color: var(--exercise);
+  --card-icon: url("./images/icon-exercise.svg");
+}
+
+.activity-card--social {
+  --card-color: var(--social);
+  --card-icon: url("./images/icon-social.svg");
+}
+
+.activity-card--self-care {
+  --card-color: var(--self-care);
+  --card-icon: url("./images/icon-self-care.svg");
+}
+
+.activity-card__content {
+  margin-top: 2.375rem;
+  min-height: 7.625rem;
+  padding: 1.75rem 1.5rem;
+
+  border-radius: var(--radius);
+  background: var(--navy-900);
+
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.activity-card__content:hover {
+  background: var(--navy-850);
+}
+
+.activity-card__header,
+.activity-card__stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.activity-card__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.activity-card__menu {
+  border: 0;
+  padding: 0.25rem;
+  background: transparent;
+  color: var(--navy-200);
+  line-height: 0;
+  cursor: pointer;
+}
+
+.activity-card__menu svg {
+  display: block;
+  fill: currentColor;
+}
+
+.activity-card__menu:hover,
+.activity-card__menu:focus-visible {
+  color: var(--white);
+}
+
+.activity-card__menu:focus-visible {
+  outline: 0.125rem solid var(--white);
+  outline-offset: 0.25rem;
+}
+
+.activity-card__stats {
+  margin-top: 0.375rem;
+}
+
+.activity-card__current {
+  margin: 0;
+
+  color: var(--white);
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.activity-card__previous {
+  margin: 0;
+
+  color: var(--navy-200);
+  font-size: 0.9375rem;
+}
+
+/* =========================
+   Footer
+========================= */
+
+.attribution {
+  margin-top: 2rem;
+  color: var(--navy-200);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.attribution a {
+  color: var(--white);
+}
+
+/* =========================
+   Desktop
+========================= */
+
+@media (min-width: 56.25rem) {
+  body {
+    padding: 2rem;
+  }
+
+  .dashboard {
+    grid-template-columns: 15.9375rem 1fr;
+    align-items: stretch;
+    gap: 1.875rem;
+  }
+
+  .profile-card {
+    min-height: 32.375rem;
+  }
+
+  .profile-card__header {
+    min-height: 22.125rem;
+    padding: 2.3125rem 2rem 5rem;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.6875rem;
+  }
+
+  .profile-card__avatar {
+    width: 4.875rem;
+  }
+
+  .profile-card__name {
+    font-size: 2.5rem;
+  }
+
+  .profile-card__nav {
+    padding: 1.625rem 2rem 2rem;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.3125rem;
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.875rem;
+  }
+
+  .activity-card {
+    min-height: 15.25rem;
+  }
+
+  .activity-card__content {
+    margin-top: 2.8125rem;
+    min-height: 12.4375rem;
+    padding: 1.8125rem 1.875rem 2rem;
+  }
+
+  .activity-card__stats {
+    margin-top: 1.5rem;
+
+    display: block;
+  }
+
+  .activity-card__current {
+    margin-bottom: 0.5rem;
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  body {
+    padding-inline: 1rem;
+  }
+
+  .profile-card__header,
+  .profile-card__nav,
+  .activity-card__content {
+    padding-inline: 1.25rem;
+  }
+
+  .profile-card__name {
+    font-size: 1.375rem;
+  }
+
+  .activity-card__current {
+    font-size: 1.75rem;
+  }
+
+  .activity-card__previous {
+    font-size: 0.8125rem;
+  }
+}
