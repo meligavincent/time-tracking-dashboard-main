@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+  <link rel="stylesheet" href="./style.css" />
+
+  <title>Frontend Mentor | Time tracking dashboard</title>
+</head>
+<body>
+  <main class="dashboard">
+    <section class="profile-card" aria-label="User report">
+      <div class="profile-card__header">
+        <img
+          src="./images/image-jeremy.png"
+          alt="Jeremy Robson"
+          class="profile-card__avatar"
+        />
+
+        <div>
+          <p class="profile-card__eyebrow">Report for</p>
+          <h1 class="profile-card__name">Jeremy Robson</h1>
+        </div>
+      </div>
+
+      <nav class="profile-card__nav" aria-label="Timeframe selector">
+        <button class="profile-card__button" type="button" data-timeframe="daily">
+          Daily
+        </button>
+
+        <button class="profile-card__button is-active" type="button" data-timeframe="weekly">
+          Weekly
+        </button>
+
+        <button class="profile-card__button" type="button" data-timeframe="monthly">
+          Monthly
+        </button>
+      </nav>
+    </section>
+
+    <section class="activity-grid" id="activityGrid" aria-label="Activity statistics"></section>
+  </main>
+
+
+  <script src="./script.js"></script>
+</body>
+</html>
